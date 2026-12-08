@@ -49,4 +49,29 @@ estructuraDeTamaño(1,[]).
 estructuraDeTamaño(T,[E | ES]) :- TE is T-1, between(1,TE,N), estructuraDeTamaño(N,E), TES is T-N, estructuraDeTamaño(TES,ES), ES \= o.
 
 estructuraArborea(E) :- desde(1,N), estructuraDeTamaño(N,E).
+%--------------------------------
+progenitor(diego,dalma).
+progenitor(diego,gianinna).
+progenitor(tota,diego).
+progenitor(chitoro,ana).
+progenitor(ana,daniel).
+progenitor(dalma, nieto).
+progenitor(gianinna, nieto).
+pareja(gianinna,osvaldo).
+pareja(chitoro,tota).
+pareja(diego,claudia).
+pareja(ana,pedro).
 
+
+pareja(X,Y) :- pareja(Y,X).
+ancestro(A,X) :- progenitor(A,X).
+ancestro(A,X) :- progenitor(A,Y), ancestro(Y,X).
+
+descendientes(P,L) :- descendientesAux(P,[],L).
+
+descendientesAux(P,LS,[]) :- not((ancestro(P,A), not(member(A,LS)))).
+descendientesAux(P,LS,[D|DS]) :- ancestro(P,D), not(member(D,LS)), append(LS,[D],LS2), descendientesAux(P,LS2,DS).
+
+ancestroComunMasCercano(P1,P2,A) :- setof(X, ancestroComunMasCercanoAux(P1,P2,X),L), member(A,L).
+
+ancestroComunMasCercanoAux(P1,P2,A) :- ancestro(A,P1), ancestro(A,P2), not((ancestro(A2,P1),ancestro(A2,P2), A2 \= A, ancestro(A,A2))).
